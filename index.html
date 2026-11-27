@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ActionFlow AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div>ActionFlow<span>AI</span></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" id="nav-dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav" id="nav-planner"><span>✧</span> Goal planner</button>
+    <div class="side-label">YOUR SPACE</div>
+    <div class="sidebar-note"><div class="note-icon">✦</div><b>Make progress, daily.</b><p>Turn your goals into a plan you can actually follow.</p></div>
+    <div class="sidebar-bottom"><div class="avatar">AF</div><div><b>Personal workspace</b><small>AI-powered planning</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">YOUR PERSONAL AI PLANNER</span><h1>Make your goals happen.</h1></div><div class="status-pill"><span class="pulse"></span> Agent ready</div></header>
+    <section class="hero"><div class="hero-copy"><span class="hero-tag">✦ PLAN · ACT · ADAPT</span><h2>Big goals start with<br><em>one clear next step.</em></h2><p>Tell ActionFlow what you want to achieve. Your AI agent will map out the path and help you stay on track.</p><button class="primary" id="start-planning">Create a plan <span>↗</span></button></div><div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="core">✦</div><div class="float-card card-top"><span class="mini-icon">⌁</span><div><b>Plan created</b><small>You're ready to start</small></div><span class="check">✓</span></div><div class="float-card card-bottom"><span class="mini-icon purple">↗</span><div><b>Progress</b><small>Keep your momentum</small></div><strong>+1</strong></div></div></section>
+    <section class="stats"><div class="stat"><span class="stat-icon blue">▦</span><div><small>Total tasks</small><strong id="total-count">0</strong></div></div><div class="stat"><span class="stat-icon green">✓</span><div><small>Completed</small><strong id="done-count">0</strong></div></div><div class="stat"><span class="stat-icon violet">◷</span><div><small>Remaining</small><strong id="remaining-count">0</strong></div></div><div class="stat"><span class="stat-icon orange">↗</span><div><small>Progress</small><strong id="progress-percent">0%</strong></div></div></section>
+    <section class="content-grid"><div class="panel plan-panel"><div class="panel-head"><div><span class="eyebrow">YOUR ROADMAP</span><h3>Plan & tasks</h3></div><button class="ghost" id="replan-btn" disabled>↻ Replan</button></div><div id="empty-state" class="empty"><div class="empty-symbol">✧</div><h4>Your next chapter starts here</h4><p>Create a goal to see your personalized roadmap and tasks.</p><button class="primary small" id="empty-create">Create my first plan</button></div><div id="plan-info" class="plan-info hidden"></div><div id="task-list" class="task-list"></div></div>
+      <div class="panel assistant-panel"><div class="panel-head"><div><span class="eyebrow">YOUR AI COACH</span><h3>Ask ActionFlow</h3></div><span class="bot-badge">✦ AI</span></div><div class="chat-intro"><div class="coach-avatar">✦</div><b>Hey there! 👋</b><p>I'm your planning partner. Ask me for motivation, help with a task, or ideas to get unstuck.</p></div><div class="quick-prompts"><button data-prompt="Help me get started with my next task.">Help me start</button><button data-prompt="How can I stay focused today?">Stay focused</button><button data-prompt="Break my goal into a smaller next step.">Simplify my goal</button></div><div class="chat-messages" id="chat-messages"></div><form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Ask your AI coach..." autocomplete="off"><button type="submit">↑</button></form><small class="chat-disclaimer">AI can make mistakes. Review suggestions before acting.</small></div></section>
+    <footer>ActionFlow AI <span>Designed to turn intentions into actions ✦</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="modal"><div class="modal"><button class="close" id="close-modal">×</button><span class="eyebrow">LET'S MAKE IT HAPPEN</span><h2>What's your goal?</h2><p>Share what you want to accomplish and I'll build your roadmap.</p><form id="goal-form"><label>Goal<textarea id="goal" placeholder="e.g. Prepare for my exams in 10 days, learn React, launch my portfolio..." required rows="3"></textarea></label><div class="form-row"><label>Target date<input id="deadline" type="date"></label><label>Hours per day<input id="hours" type="number" min="0.5" max="16" step="0.5" value="2"></label></div><button class="primary full" type="submit">Generate my roadmap <span>✦</span></button></form><div class="loading hidden" id="loading"><span class="spinner"></span> Your AI agent is thinking...</div></div></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
